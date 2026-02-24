@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #1a1a2e; color: #eee; }
+.header { background: #16213e; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+.logo { font-size: 1.5rem; font-weight: bold; color: #e94560; text-decoration: none; }
+.header nav a { color: #aaa; margin-right: 1rem; text-decoration: none; }
+.header nav a:hover { color: #e94560; }
+.header button { background: #e94560; color: #fff; border: none; padding: 0.4rem 0.8rem; cursor: pointer; border-radius: 4px; }
+.main { flex: 1; padding: 2rem; max-width: 900px; margin: 0 auto; width: 100%; }
+.footer { text-align: center; padding: 1rem; color: #666; border-top: 1px solid #333; }
+.filters { margin-bottom: 2rem; }
+.filters a { color: #e94560; margin-right: 1rem; }
+.posts h2, .form-section h2, .comments h2 { margin-top: 0; }
+.post-card { background: #16213e; padding: 1.5rem; margin-bottom: 1rem; border-radius: 8px; }
+.post-card h3 { margin-top: 0; }
+.post-card h3 a { color: #eee; text-decoration: none; }
+.post-card h3 a:hover { color: #e94560; }
+.meta, .comment-meta { color: #888; font-size: 0.9rem; }
+.cat { display: inline-block; background: #0f3460; padding: 0.2rem 0.5rem; margin-right: 0.3rem; border-radius: 4px; font-size: 0.85rem; }
+.content-preview { color: #bbb; white-space: pre-wrap; max-height: 4em; overflow: hidden; }
+.post-full { background: #16213e; padding: 2rem; border-radius: 8px; margin-bottom: 2rem; }
+.post-content { white-space: pre-wrap; line-height: 1.6; }
+.likes form { display: inline; }
+.likes button { background: #0f3460; color: #eee; border: none; padding: 0.3rem 0.6rem; cursor: pointer; margin-right: 0.5rem; border-radius: 4px; }
+.likes button:hover { background: #e94560; }
+.form-section { max-width: 400px; }
+.form-section input, .form-section textarea { width: 100%; padding: 0.5rem; margin-bottom: 1rem; border-radius: 4px; border: 1px solid #333; background: #16213e; color: #eee; }
+.form-section button { background: #e94560; color: #fff; border: none; padding: 0.6rem 1.2rem; cursor: pointer; border-radius: 4px; }
+.error { color: #e94560; margin-bottom: 1rem; }
+.comment { background: #16213e; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; }
+.comment-form { margin-bottom: 1.5rem; }
+.comment-form textarea { width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #333; background: #16213e; color: #eee; }
+.comment-form button { margin-top: 0.5rem; background: #e94560; color: #fff; border: none; padding: 0.5rem 1rem; cursor: pointer; border-radius: 4px; }
+.categories-checkboxes label { display: block; margin-bottom: 0.3rem; }
+.post-form label { display: block; margin-top: 0.5rem; }
+.post-form input[type="text"], .post-form textarea { width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; border-radius: 4px; border: 1px solid #333; background: #16213e; color: #eee; }
+.oauth-label { margin-top: 1.25rem; margin-bottom: 0.5rem; color: #aaa; }
+.oauth-btns { margin-bottom: 0.5rem; }
+.oauth-btns a { display: inline-block; margin-right: 0.5rem; margin-bottom: 0.5rem; padding: 0.5rem 1rem; border-radius: 4px; text-decoration: none; color: #fff; font-weight: 500; }
+.oauth-btns a:hover { opacity: 0.9; }
+.btn-google { background: #4285f4; }
+.btn-github { background: #24292e; }
+.oauth-hint { font-size: 0.85rem; color: #888; margin-top: 0.5rem; }

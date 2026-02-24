@@ -1,0 +1,5 @@
+forum
+forum.exe
+*.db
+.env
+*.exe

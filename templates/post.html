@@ -1,0 +1,52 @@
+{{define "post"}}
+<article class="post-full">
+  <h1>{{.Post.Title}}</h1>
+  <p class="meta">by {{.Post.Username}} &middot; {{.Post.CreatedAt.Format "02 Jan 2006 15:04"}}</p>
+  <p class="categories">
+    {{range .Post.Categories}}<span class="cat">{{.Name}}</span>{{end}}
+  </p>
+  <div class="post-content">{{.Post.Content}}</div>
+  <p class="likes">
+    {{if .LoggedIn}}
+    <form action="/post/{{.Post.ID}}/like" method="post" style="display:inline;">
+      <button type="submit">👍 {{.Post.Likes}}</button>
+    </form>
+    <form action="/post/{{.Post.ID}}/dislike" method="post" style="display:inline;">
+      <button type="submit">👎 {{.Post.Dislikes}}</button>
+    </form>
+    {{else}}
+    👍 {{.Post.Likes}} &nbsp; 👎 {{.Post.Dislikes}}
+    {{end}}
+  </p>
+</article>
+
+<section class="comments">
+  <h2>Comments</h2>
+  {{if .LoggedIn}}
+  <form action="/post/{{.Post.ID}}/comment" method="post" class="comment-form">
+    <textarea name="content" rows="3" required placeholder="Write a comment..."></textarea>
+    <button type="submit">Add comment</button>
+  </form>
+  {{else}}
+  <p><a href="/login">Log in</a> to comment.</p>
+  {{end}}
+  {{range .Comments}}
+  <div class="comment">
+    <p class="comment-meta"><strong>{{.Username}}</strong> &middot; {{.CreatedAt.Format "02 Jan 2006 15:04"}}</p>
+    <p>{{.Content}}</p>
+    <p class="likes">
+      {{if $.LoggedIn}}
+      <form action="/comment/{{.ID}}/like" method="post" style="display:inline;">
+        <button type="submit">👍 {{.Likes}}</button>
+      </form>
+      <form action="/comment/{{.ID}}/dislike" method="post" style="display:inline;">
+        <button type="submit">👎 {{.Dislikes}}</button>
+      </form>
+      {{else}}
+      👍 {{.Likes}} &nbsp; 👎 {{.Dislikes}}
+      {{end}}
+    </p>
+  </div>
+  {{end}}
+</section>
+{{end}}

@@ -1,0 +1,31 @@
+{{define "index"}}
+<section class="filters">
+  <h2>Filters</h2>
+  <p>
+    <a href="/">All</a>
+    {{range .Categories}}
+    <a href="/?filter=category&id={{.ID}}">{{.Name}}</a>
+    {{end}}
+    {{if .LoggedIn}}
+    <a href="/?filter=created">My posts</a>
+    <a href="/?filter=liked">Liked posts</a>
+    {{end}}
+  </p>
+</section>
+<section class="posts">
+  <h2>Posts</h2>
+  {{range .Posts}}
+  <article class="post-card">
+    <h3><a href="/post/{{.ID}}">{{.Title}}</a></h3>
+    <p class="meta">by {{.Username}} &middot; {{.CreatedAt.Format "02 Jan 2006 15:04"}}</p>
+    <p class="categories">
+      {{range .Categories}}<span class="cat">{{.Name}}</span>{{end}}
+    </p>
+    <p class="content-preview">{{.Content}}</p>
+    <p class="likes">👍 {{.Likes}} &nbsp; 👎 {{.Dislikes}}</p>
+  </article>
+  {{else}}
+  <p>No posts yet.</p>
+  {{end}}
+</section>
+{{end}}

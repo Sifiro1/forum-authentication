@@ -1,0 +1,22 @@
+{{define "login"}}
+<section class="form-section">
+  <h2>Login</h2>
+  {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+  <form action="/login" method="post">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+    <button type="submit">Login</button>
+  </form>
+  <p class="oauth-label">Или войти через:</p>
+  <p class="oauth-btns">
+    <a href="/auth/google" class="btn-google">Google</a>
+    <a href="/auth/github" class="btn-github">GitHub</a>
+  </p>
+  {{if .OAuthHintNeeded}}
+  <p class="oauth-hint">Чтобы кнопки работали: задайте GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET (см. README).</p>
+  {{end}}
+  <p>Don't have an account? <a href="/register">Register</a></p>
+</section>
+{{end}}
